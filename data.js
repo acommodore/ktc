@@ -116,16 +116,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
             rows.reverse().forEach(({ row, idx }) => {
               const dateStr = row.Timestamp ? row.Timestamp.split(' ')[0] : '';
-              const { images, videos } = extractMediaFromRow(row);
-              const thumbSrc = images[0] || (videos[0] && videos[0].thumbUrl) || '';
-              const hasVideo = videos.length > 0;
+              const { images } = extractMediaFromRow(row);
+              const thumbSrc = images[0] || '';
 
               let mediaHtml = '<div class="news-image"></div>';
               if (thumbSrc) {
                 mediaHtml = `
                   <div class="media-thumb-wrap">
                     <img src="${escapeHtml(thumbSrc)}" class="news-image" alt="${escapeHtml(row.Headline)}" loading="lazy">
-                    ${hasVideo ? '<span class="video-pill">VIDEO</span><span class="video-play-badge">&#9654;</span>' : ''}
                   </div>
                 `;
               }
@@ -188,29 +186,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
             document.title = `${row.Headline} | Kafui Tot Center`;
             const dateStr = row.Timestamp ? row.Timestamp.split(' ')[0] : '';
-            const { images, videos } = extractMediaFromRow(row);
+            const { images } = extractMediaFromRow(row);
 
-            let mediaBlock = '';
-            if (videos.length > 0) {
-              const v = videos[0];
-              if (v.type === 'youtube') {
-                mediaBlock += `
-                  <div class="article-video-wrap">
-                    <iframe src="${escapeHtml(v.embedUrl)}" title="${escapeHtml(row.Headline)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                  </div>
-                `;
-              } else if (v.type === 'video') {
-                mediaBlock += `
-                  <div class="article-video-wrap">
-                    <video controls preload="metadata"><source src="${escapeHtml(v.url)}"></video>
-                  </div>
-                `;
-              }
-            } else if (images.length > 0) {
-              mediaBlock += `<img src="${escapeHtml(images[0])}" class="article-hero-img" alt="${escapeHtml(row.Headline)}">`;
-            }
+            const mediaBlock = images.length > 0
+              ? `<img src="${escapeHtml(images[0])}" class="article-hero-img" alt="${escapeHtml(row.Headline)}">`
+              : '';
 
-            const extraImagesHtml = (videos.length > 0 ? images : images.slice(1))
+            const extraImagesHtml = images.slice(1)
               .map(src => `<img src="${escapeHtml(src)}" alt="${escapeHtml(row.Headline)}" style="width: 100%; border-radius: 12px; margin-top: 1.5rem;">`)
               .join('');
 
