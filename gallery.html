@@ -76,9 +76,20 @@
 
   <section class="gallery-grid">
     <div id="loading-gallery" style="grid-column: 1/-1; text-align: center; padding: 3rem; color: #666;">
-      <p>Loading latest pictures...</p>
+      <p>Loading latest pictures and videos...</p>
     </div>
   </section>
+
+  <!-- Gallery Lightbox Modal -->
+  <div id="gallery-lightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Media preview">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous item">&#10094;</button>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next item">&#10095;</button>
+    <div class="lightbox-content">
+      <div class="lightbox-media" id="lightbox-media"></div>
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer class="footer">
